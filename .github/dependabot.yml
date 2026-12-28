@@ -1,0 +1,28 @@
+version: 2
+updates:
+  # One grouped pull request per ecosystem per week: every merge to main is a
+  # release, so fewer pull requests mean fewer releases.
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      go-dependencies:
+        patterns:
+          - "*"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+  # The distroless base image is pinned by digest; this moves the digest.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
